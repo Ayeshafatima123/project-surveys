@@ -1,0 +1,137 @@
+[
+  {
+    "_id": "1",
+    "title": "Consumer Shopping Habits Survey",
+    "description": "Help us understand your online shopping preferences and habits.",
+    "reward": 150,
+    "estimatedTime": 10,
+    "category": "market-research",
+    "isFeatured": true,
+    "questions": [
+      {
+        "questionText": "How often do you shop online?",
+        "questionType": "single-choice",
+        "options": [
+          "Daily",
+          "Weekly",
+          "Monthly",
+          "Rarely"
+        ]
+      },
+      {
+        "questionText": "Which platforms do you use most?",
+        "questionType": "multiple-choice",
+        "options": [
+          "Amazon",
+          "eBay",
+          "Daraz",
+          "AliExpress"
+        ]
+      },
+      {
+        "questionText": "What's your average monthly spending?",
+        "questionType": "single-choice",
+        "options": [
+          "Under Rs. 1000",
+          "Rs. 1000-5000",
+          "Rs. 5000-10000",
+          "Over Rs. 10000"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "2",
+    "title": "Mobile App Usage Study",
+    "description": "Share insights about your daily mobile app usage.",
+    "reward": 200,
+    "estimatedTime": 15,
+    "category": "technology",
+    "isFeatured": true,
+    "questions": [
+      {
+        "questionText": "How many hours daily on mobile apps?",
+        "questionType": "single-choice",
+        "options": [
+          "<1hr",
+          "1-3hrs",
+          "3-5hrs",
+          "5+hrs"
+        ]
+      },
+      {
+        "questionText": "Most used app category?",
+        "questionType": "single-choice",
+        "options": [
+          "Social Media",
+          "Games",
+          "Productivity",
+          "Entertainment"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "3",
+    "title": "Food Delivery Services Feedback",
+    "description": "Tell us about your food delivery experiences.",
+    "reward": 100,
+    "estimatedTime": 8,
+    "category": "customer-satisfaction",
+    "isFeatured": false,
+    "questions": [
+      {
+        "questionText": "Which food delivery apps do you use?",
+        "questionType": "multiple-choice",
+        "options": [
+          "FoodPanda",
+          "Uber Eats",
+          "DoorDash",
+          "Other"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "4",
+    "title": "Digital Payment Preferences",
+    "description": "Share your preferences with digital payment methods in Pakistan.",
+    "reward": 250,
+    "estimatedTime": 12,
+    "category": "finance",
+    "isFeatured": true,
+    "questions": [
+      {
+        "questionText": "Which digital payment methods do you use?",
+        "questionType": "multiple-choice",
+        "options": [
+          "JazzCash",
+          "EasyPaisa",
+          "Bank Transfer",
+          "PayPal",
+          "Cash"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "5",
+    "title": "Streaming Services Survey",
+    "description": "Tell us about your video and music streaming habits.",
+    "reward": 180,
+    "estimatedTime": 10,
+    "category": "lifestyle",
+    "isFeatured": false,
+    "questions": []
+  },
+  {
+    "_id": "6",
+    "title": "Health & Wellness Habits",
+    "description": "Share your health and wellness routines.",
+    "reward": 300,
+    "estimatedTime": 20,
+    "category": "healthcare",
+    "isFeatured": true,
+    "questions": []
+  }
+]

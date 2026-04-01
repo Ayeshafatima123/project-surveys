@@ -1,0 +1,11 @@
+[
+  {
+    "id": "E1774883744652",
+    "userId": "1774883744651",
+    "type": "signup-bonus",
+    "amount": 50,
+    "description": "Signup bonus",
+    "status": "credited",
+    "createdAt": "2026-03-30T15:15:44.652Z"
+  }
+]

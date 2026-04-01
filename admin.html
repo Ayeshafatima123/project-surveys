@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SurveyHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --admin-primary: #dc2626;
+            --admin-secondary: #16a34a;
+            --admin-dark: #1e293b;
+            --admin-light: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--admin-light);
+        }
+
+        .admin-header {
+            background: var(--admin-dark);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .admin-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .admin-logo span {
+            color: var(--admin-primary);
+        }
+
+        .admin-nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .admin-nav button {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-weight: 500;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .admin-nav button:hover,
+        .admin-nav button.active {
+            background: var(--admin-primary);
+        }
+
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--admin-primary);
+        }
+
+        .stat-card.green {
+            border-left-color: var(--admin-secondary);
+        }
+
+        .stat-card h3 {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--admin-dark);
+        }
+
+        .admin-section {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            color: var(--admin-dark);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table th {
+            background: var(--admin-light);
+            font-weight: 600;
+            color: var(--admin-dark);
+        }
+
+        .data-table tr:hover {
+            background: var(--admin-light);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-badge.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-badge.approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-badge.rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-badge.completed {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .btn-approve {
+            background: var(--admin-secondary);
+            color: white;
+        }
+
+        .btn-approve:hover {
+            background: #15803d;
+        }
+
+        .btn-reject {
+            background: var(--admin-primary);
+            color: white;
+        }
+
+        .btn-reject:hover {
+            background: #b91c1c;
+        }
+
+        .btn-view {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #2563eb;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--admin-primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #64748b;
+        }
+
+        .refresh-btn {
+            background: var(--admin-primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .refresh-btn:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="admin-logo">SurveyHub <span>Admin</span></div>
+        <nav class="admin-nav">
+            <button class="active" onclick="showSection('dashboard')">Dashboard</button>
+            <button onclick="showSection('withdrawals')">Withdrawals</button>
+            <button onclick="showSection('users')">Users</button>
+            <button onclick="showSection('surveys')">Surveys</button>
+            <button onclick="window.location.href='index.html'">Exit Admin</button>
+        </nav>
+    </header>
+
+    <div class="admin-container">
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <p id="totalUsers">0</p>
+            </div>
+            <div class="stat-card green">
+                <h3>Total Earnings Paid</h3>
+                <p id="totalPaid">Rs. 0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Withdrawals</h3>
+                <p id="pendingWithdrawals">0</p>
+            </div>
+            <div class="stat-card green">
+                <h3>Active Surveys</h3>
+                <p id="activeSurveys">0</p>
+            </div>
+        </div>
+
+        <!-- Withdrawals Section -->
+        <div id="withdrawalsSection" class="admin-section">
+            <div class="section-header">
+                <h2>💰 Withdrawal Requests</h2>
+                <button class="refresh-btn" onclick="loadWithdrawals()">🔄 Refresh</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Account</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="withdrawalsTable">
+                    <tr><td colspan="6" class="empty-state">No withdrawal requests</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Users Section -->
+        <div id="usersSection" class="admin-section" style="display: none;">
+            <div class="section-header">
+                <h2>👥 Registered Users</h2>
+                <button class="refresh-btn" onclick="loadUsers()">🔄 Refresh</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Country</th>
+                        <th>Balance</th>
+                        <th>Surveys</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTable">
+                    <tr><td colspan="6" class="empty-state">No users found</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Surveys Section -->
+        <div id="surveysSection" class="admin-section" style="display: none;">
+            <div class="section-header">
+                <h2>📋 Survey Management</h2>
+                <button class="refresh-btn" onclick="loadSurveys()">🔄 Refresh</button>
+            </div>
+            <button class="action-btn btn-view" onclick="openAddSurveyModal()" style="margin-bottom: 1rem;">+ Add New Survey</button>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Reward</th>
+                        <th>Time</th>
+                        <th>Category</th>
+                        <th>Questions</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="surveysTable">
+                    <tr><td colspan="6" class="empty-state">No surveys found</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Withdrawal Details Modal -->
+    <div class="modal" id="withdrawalModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Withdrawal Details</h2>
+                <button class="close-modal" onclick="closeModal('withdrawalModal')">×</button>
+            </div>
+            <div id="withdrawalDetails"></div>
+            <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                <button class="action-btn btn-approve" onclick="approveWithdrawal()">✓ Approve</button>
+                <button class="action-btn btn-reject" onclick="rejectWithdrawal()">✗ Reject</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Survey Modal -->
+    <div class="modal" id="surveyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Survey</h2>
+                <button class="close-modal" onclick="closeModal('surveyModal')">×</button>
+            </div>
+            <form id="addSurveyForm">
+                <div class="form-group">
+                    <label>Survey Title</label>
+                    <input type="text" id="surveyTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="surveyDesc" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Reward (Rs.)</label>
+                    <input type="number" id="surveyReward" min="50" required>
+                </div>
+                <div class="form-group">
+                    <label>Estimated Time (minutes)</label>
+                    <input type="number" id="surveyTime" min="5" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="surveyCategory">
+                        <option value="market-research">Market Research</option>
+                        <option value="technology">Technology</option>
+                        <option value="finance">Finance</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="lifestyle">Lifestyle</option>
+                    </select>
+                </div>
+                <button type="submit" class="action-btn btn-view" style="width: 100%;">Add Survey</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // API Base URL
+        const API_URL = 'http://localhost:5000/api';
+        let authToken = localStorage.getItem('authToken') || '';
+
+        // In-memory data storage
+        let withdrawalsData = [];
+        let usersData = [];
+        let surveysData = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadWithdrawals();
+            loadStats();
+        });
+
+        // Check authentication
+        function checkAuth() {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                // For demo, allow access but show warning
+                console.log('⚠️ No auth token. Some features may not work.');
+            }
+            authToken = token;
+        }
+
+        // API request helper
+        async function apiRequest(endpoint, options = {}) {
+            const headers = {
+                'Content-Type': 'application/json',
+                ...options.headers
+            };
+            
+            if (authToken) {
+                headers['Authorization'] = `Bearer ${authToken}`;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}${endpoint}`, {
+                    ...options,
+                    headers
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.message || 'API request failed');
+                }
+                
+                return data;
+            } catch (error) {
+                console.error(`API Error (${endpoint}):`, error.message);
+                throw error;
+            }
+        }
+
+        // Load statistics
+        async function loadStats() {
+            try {
+                // Try to get stats from API, fallback to demo data
+                const stats = await apiRequest('/admin/withdrawals/stats/summary');
+                
+                document.getElementById('pendingWithdrawals').textContent = stats.summary.pending?.count || 0;
+                document.getElementById('totalPaid').textContent = 'Rs. ' + 
+                    (stats.summary.completed?.amount || 0).toLocaleString();
+            } catch (error) {
+                // Fallback to demo stats
+                const demoStats = {
+                    users: 3,
+                    paid: 11200,
+                    pending: 2,
+                    surveys: 3
+                };
+                document.getElementById('totalUsers').textContent = demoStats.users;
+                document.getElementById('totalPaid').textContent = 'Rs. ' + demoStats.paid.toLocaleString();
+                document.getElementById('pendingWithdrawals').textContent = demoStats.pending;
+                document.getElementById('activeSurveys').textContent = demoStats.surveys;
+            }
+        }
+
+        // Show section
+        function showSection(section) {
+            document.querySelectorAll('.admin-section').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('.admin-nav button').forEach(b => b.classList.remove('active'));
+            
+            if (section === 'dashboard') {
+                document.getElementById('withdrawalsSection').style.display = 'block';
+                loadWithdrawals();
+            } else if (section === 'withdrawals') {
+                document.getElementById('withdrawalsSection').style.display = 'block';
+                loadWithdrawals();
+            } else if (section === 'users') {
+                document.getElementById('usersSection').style.display = 'block';
+                loadUsers();
+            } else if (section === 'surveys') {
+                document.getElementById('surveysSection').style.display = 'block';
+                loadSurveys();
+            }
+            
+            event.target.classList.add('active');
+        }
+
+        // Load withdrawals
+        function loadWithdrawals() {
+            const tbody = document.getElementById('withdrawalsTable');
+            if (appData.withdrawals.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No withdrawal requests</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = appData.withdrawals.map(w => `
+                <tr>
+                    <td>${w.userName}</td>
+                    <td>Rs. ${w.amount.toLocaleString()}</td>
+                    <td>${w.paymentMethod.toUpperCase()}</td>
+                    <td>${w.accountNumber}</td>
+                    <td><span class="status-badge ${w.status}">${w.status}</span></td>
+                    <td>
+                        <button class="action-btn btn-view" onclick="viewWithdrawal('${w.id}')">View</button>
+                        ${w.status === 'pending' ? `
+                            <button class="action-btn btn-approve" onclick="approveWithdrawal('${w.id}')">✓</button>
+                            <button class="action-btn btn-reject" onclick="rejectWithdrawal('${w.id}')">✗</button>
+                        ` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Load users
+        function loadUsers() {
+            const tbody = document.getElementById('usersTable');
+            if (appData.users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No users found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = appData.users.map(u => `
+                <tr>
+                    <td>${u.firstName} ${u.lastName}</td>
+                    <td>${u.email}</td>
+                    <td>${u.country}</td>
+                    <td>Rs. ${u.wallet?.balance?.toLocaleString() || 0}</td>
+                    <td>${u.stats?.surveysCompleted || 0}</td>
+                    <td>${new Date(u.joinedAt).toLocaleDateString()}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Load surveys
+        function loadSurveys() {
+            const tbody = document.getElementById('surveysTable');
+            if (appData.surveys.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No surveys found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = appData.surveys.map(s => `
+                <tr>
+                    <td>${s.title}</td>
+                    <td>Rs. ${s.reward}</td>
+                    <td>${s.estimatedTime} min</td>
+                    <td>${s.category}</td>
+                    <td>${s.questions?.length || 0}</td>
+                    <td>
+                        <button class="action-btn btn-view" onclick="editSurvey('${s._id}')">Edit</button>
+                        <button class="action-btn btn-reject" onclick="deleteSurvey('${s._id}')">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // View withdrawal
+        let currentWithdrawal = null;
+        function viewWithdrawal(id) {
+            currentWithdrawal = appData.withdrawals.find(w => w.id === id);
+            if (!currentWithdrawal) return;
+
+            const details = document.getElementById('withdrawalDetails');
+            details.innerHTML = `
+                <div style="display: grid; gap: 1rem;">
+                    <div><strong>Withdrawal ID:</strong> ${currentWithdrawal.id}</div>
+                    <div><strong>User:</strong> ${currentWithdrawal.userName}</div>
+                    <div><strong>Amount:</strong> Rs. ${currentWithdrawal.amount.toLocaleString()}</div>
+                    <div><strong>Payment Method:</strong> ${currentWithdrawal.paymentMethod.toUpperCase()}</div>
+                    <div><strong>Account Number:</strong> ${currentWithdrawal.accountNumber}</div>
+                    <div><strong>Account Title:</strong> ${currentWithdrawal.accountTitle}</div>
+                    <div><strong>Status:</strong> <span class="status-badge ${currentWithdrawal.status}">${currentWithdrawal.status}</span></div>
+                    <div><strong>Date:</strong> ${new Date(currentWithdrawal.createdAt).toLocaleString()}</div>
+                </div>
+            `;
+
+            document.getElementById('withdrawalModal').classList.add('active');
+        }
+
+        // Approve withdrawal
+        function approveWithdrawal(id) {
+            const withdrawalId = id || currentWithdrawal?.id;
+            if (!withdrawalId) return;
+
+            const withdrawal = appData.withdrawals.find(w => w.id === withdrawalId);
+            if (withdrawal) {
+                withdrawal.status = 'approved';
+                withdrawal.processedAt = new Date().toISOString();
+                
+                // Deduct from user balance
+                const user = appData.users.find(u => u.id === withdrawal.userId);
+                if (user) {
+                    user.wallet.balance -= withdrawal.amount;
+                    user.stats = user.stats || {};
+                    user.stats.totalWithdrawals = (user.stats.totalWithdrawals || 0) + 1;
+                }
+                
+                saveData();
+                loadWithdrawals();
+                closeModal('withdrawalModal');
+                showNotification('Withdrawal approved successfully!', 'success');
+            }
+        }
+
+        // Reject withdrawal
+        function rejectWithdrawal(id) {
+            const withdrawalId = id || currentWithdrawal?.id;
+            if (!withdrawalId) return;
+
+            const withdrawal = appData.withdrawals.find(w => w.id === withdrawalId);
+            if (withdrawal) {
+                withdrawal.status = 'rejected';
+                withdrawal.rejectedReason = 'Rejected by admin';
+                
+                // Refund to user balance
+                const user = appData.users.find(u => u.id === withdrawal.userId);
+                if (user) {
+                    user.wallet.balance += withdrawal.amount;
+                }
+                
+                saveData();
+                loadWithdrawals();
+                closeModal('withdrawalModal');
+                showNotification('Withdrawal rejected', 'error');
+            }
+        }
+
+        // Add survey
+        function openAddSurveyModal() {
+            document.getElementById('surveyModal').classList.add('active');
+        }
+
+        document.getElementById('addSurveyForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const newSurvey = {
+                _id: Date.now().toString(),
+                title: document.getElementById('surveyTitle').value,
+                description: document.getElementById('surveyDesc').value,
+                reward: parseInt(document.getElementById('surveyReward').value),
+                estimatedTime: parseInt(document.getElementById('surveyTime').value),
+                category: document.getElementById('surveyCategory').value,
+                questions: [],
+                isFeatured: false
+            };
+
+            appData.surveys.push(newSurvey);
+            saveData();
+            loadSurveys();
+            closeModal('surveyModal');
+            document.getElementById('addSurveyForm').reset();
+            showNotification('Survey added successfully!', 'success');
+        });
+
+        // Delete survey
+        function deleteSurvey(id) {
+            if (confirm('Are you sure you want to delete this survey?')) {
+                appData.surveys = appData.surveys.filter(s => s._id !== id);
+                saveData();
+                loadSurveys();
+                showNotification('Survey deleted', 'success');
+            }
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            currentWithdrawal = null;
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 2rem;
+                background: ${type === 'success' ? '#16a34a' : '#dc2626'};
+                color: white;
+                border-radius: 10px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // Add CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

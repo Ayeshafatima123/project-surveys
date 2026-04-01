@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1774883744651",
+    "firstName": "Ayesha",
+    "lastName": "Fatima",
+    "email": "ayeshafatima2011feb@gmail.com",
+    "password": "$2b$10$9EW/QPJWyEBiVK4exPGcvevTcjL1oEojyltpbuNmn.MiQBj3JfYIe",
+    "country": "PK",
+    "wallet": {
+      "balance": 3050,
+      "totalEarnings": 38050,
+      "pendingAmount": 35000,
+      "rewardPoints": 3805
+    },
+    "stats": {
+      "surveysCompleted": 15,
+      "referrals": 5,
+      "totalWithdrawals": 0
+    },
+    "referralCode": "REF6NSDP7",
+    "createdAt": "2026-03-30T15:15:44.651Z",
+    "paymentMethods": [
+      {
+        "id": "pm_1",
+        "type": "easypaisa",
+        "accountNumber": "03001234567",
+        "accountTitle": "Ayesha Fatima",
+        "isDefault": true
+      }
+    ]
+  }
+]

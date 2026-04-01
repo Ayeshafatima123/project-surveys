@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MongoDB Atlas Setup - 5 Minute Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #00ED64 0%, #007F5F 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #00ED64;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+        .timer {
+            background: linear-gradient(135deg, #00ED64, #007F5F);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+        .step {
+            background: #f8fafc;
+            border-left: 5px solid #00ED64;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+        }
+        .step:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,237,100,0.2);
+        }
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00ED64, #007F5F);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+        .step h2 {
+            display: inline-block;
+            color: #007F5F;
+            margin-bottom: 1rem;
+        }
+        .step-content {
+            margin-left: 65px;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #00ED64, #007F5F);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 1rem 0;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,237,100,0.3);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,237,100,0.4);
+        }
+        .screenshot {
+            background: #e2e8f0;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        .screenshot img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+        .code {
+            background: #1e293b;
+            color: #10b981;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .alert {
+            background: #fef3c7;
+            border-left: 5px solid #f59e0b;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        .alert strong {
+            color: #92400e;
+        }
+        .success {
+            background: #dcfce7;
+            border-left: 5px solid #10b981;
+        }
+        .checklist {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        .checklist li {
+            padding: 0.75rem 0;
+            padding-left: 2.5rem;
+            position: relative;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .checklist li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+        .warning {
+            background: #fee2e2;
+            border-left: 5px solid #ef4444;
+        }
+        .info-box {
+            background: #dbeafe;
+            border-left: 5px solid #3b82f6;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        .terminal {
+            background: #0f172a;
+            color: #10b981;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+        }
+        .terminal-command {
+            color: #fbbf24;
+        }
+        .highlight {
+            background: #fef3c7;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .video-placeholder {
+            background: linear-gradient(135deg, #00ED64, #007F5F);
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .video-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 MongoDB Atlas Setup Guide</h1>
+        <p class="subtitle">Get your real database running in 5 minutes!</p>
+        
+        <div class="timer">⏱️ Time Required: 5 Minutes</div>
+
+        <div class="info-box">
+            <strong>📌 What You'll Get:</strong>
+            <ul class="checklist" style="margin-top: 1rem;">
+                <li>FREE cloud MongoDB database (512MB storage)</li>
+                <li>Real backend for your SurveyHub</li>
+                <li>Persistent user data</li>
+                <li>Real withdrawal tracking</li>
+                <li>No credit card required!</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <span class="step-number">1</span>
+            <h2>Create MongoDB Atlas Account</h2>
+            <div class="step-content">
+                <p><strong>Visit MongoDB Atlas and sign up:</strong></p>
+                
+                <a href="https://www.mongodb.com/cloud/atlas/register" target="_blank" class="btn">
+                    🔗 Click Here to Register (FREE)
+                </a>
+
+                <div class="screenshot">
+                    <p><em>Registration Page:</em></p>
+                    <div style="background: white; padding: 2rem; border-radius: 8px;">
+                        <p>📧 Sign up with:</p>
+                        <ul style="text-align: left; display: inline-block;">
+                            <li>✓ Google Account (Fastest)</li>
+                            <li>✓ GitHub Account</li>
+                            <li>✓ Email Address</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="alert">
+                    <strong>⚠️ Important:</strong> Use a real email - you'll need to verify it!
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">2</span>
+            <h2>Create Your FREE Cluster</h2>
+            <div class="step-content">
+                <p><strong>After logging in, create your free database:</strong></p>
+                
+                <ol style="margin-left: 1.5rem; line-height: 2;">
+                    <li>Click <span class="highlight">"Build a Database"</span> button</li>
+                    <li>Choose <span class="highlight">"M0 FREE"</span> tier (no credit card!)</li>
+                    <li>Select cloud provider: <span class="highlight">AWS</span></li>
+                    <li>Choose region closest to you:
+                        <ul style="margin-top: 0.5rem;">
+                            <li>🇸🇬 <strong>Singapore</strong> (Recommended for Asia/Pakistan)</li>
+                            <li>🇯🇵 <strong>Tokyo</strong> (Also good for Asia)</li>
+                            <li>🇺🇸 <strong>US East</strong> (For Americas)</li>
+                        </ul>
+                    </li>
+                    <li>Click <span class="highlight">"Create Cluster"</span></li>
+                    <li>Wait 2-3 minutes for cluster to be ready ⏳</li>
+                </ol>
+
+                <div class="screenshot">
+                    <p><em>Cluster Creation:</em></p>
+                    <div style="background: white; padding: 2rem; border-radius: 8px;">
+                        <p>📦 Cluster Name: <code>Cluster0</code> (default)</p>
+                        <p>💾 Storage: <code>512 MB</code> (FREE)</p>
+                        <p>💰 Cost: <code>$0.00/month</code> (FREE FOREVER)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">3</span>
+            <h2>Create Database User</h2>
+            <div class="step-content">
+                <p><strong>You need a username/password to access your database:</strong></p>
+                
+                <ol style="margin-left: 1.5rem; line-height: 2;">
+                    <li>Click <span class="highlight">"Database Access"</span> in left sidebar</li>
+                    <li>Click <span class="highlight">"+ ADD NEW DATABASE USER"</span></li>
+                    <li>Choose <span class="highlight">"Password"</span> authentication</li>
+                    <li>Enter credentials:
+                        <ul style="margin-top: 0.5rem;">
+                            <li><strong>Username:</strong> <code>surveyhub_admin</code></li>
+                            <li><strong>Password:</strong> <span class="highlight">CREATE A STRONG PASSWORD</span></li>
+                        </ul>
+                    </li>
+                    <li>Click <span class="highlight">"Add User"</span></li>
+                </ol>
+
+                <div class="alert warning">
+                    <strong>⚠️ SAVE YOUR PASSWORD!</strong><br>
+                    You'll need it in the next step. Write it down somewhere safe!
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Pro Tip:</strong> Use a password manager or save it in a text file temporarily.
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">4</span>
+            <h2>Whitelist Your IP Address</h2>
+            <div class="step-content">
+                <p><strong>Allow your computer to connect to the database:</strong></p>
+                
+                <ol style="margin-left: 1.5rem; line-height: 2;">
+                    <li>Click <span class="highlight">"Network Access"</span> in left sidebar</li>
+                    <li>Click <span class="highlight">"+ ADD IP ADDRESS"</span></li>
+                    <li>For testing, click <span class="highlight">"ALLOW ACCESS FROM ANYWHERE"</span></li>
+                    <li>IP Address will be: <code>0.0.0.0/0</code></li>
+                    <li>Click <span class="highlight">"Confirm"</span></li>
+                </ol>
+
+                <div class="screenshot">
+                    <p><em>Network Access Settings:</em></p>
+                    <div style="background: white; padding: 2rem; border-radius: 8px;">
+                        <p>🌐 IP Whitelist: <code>0.0.0.0/0</code></p>
+                        <p>📝 Description: <code>Allow all (for testing)</code></p>
+                    </div>
+                </div>
+
+                <div class="alert">
+                    <strong>⚠️ Security Note:</strong> For production, only whitelist your specific IP. But for testing, this is fine!
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">5</span>
+            <h2>Get Connection String</h2>
+            <div class="step-content">
+                <p><strong>This is the MOST IMPORTANT step!</strong></p>
+                
+                <ol style="margin-left: 1.5rem; line-height: 2;">
+                    <li>Click <span class="highlight">"Database"</span> in left sidebar</li>
+                    <li>Click <span class="highlight">"Connect"</span> button on your cluster</li>
+                    <li>Choose <span class="highlight">"Connect your application"</span></li>
+                    <li>Driver: <span class="highlight">"Node.js"</span> and Version: <span class="highlight">"5.5 or later"</span></li>
+                    <li>Copy the connection string (looks like this):</li>
+                </ol>
+
+                <div class="code">mongodb+srv://surveyhub_admin:&lt;password&gt;@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority</div>
+
+                <div class="alert success">
+                    <strong>✅ Now replace <code>&lt;password&gt;</code> with your actual password!</strong><br>
+                    Example: <code>mongodb+srv://surveyhub_admin:MyPass123@cluster0.abc123.mongodb.net/?retryWrites=true&w=majority</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">6</span>
+            <h2>Update Your .env File</h2>
+            <div class="step-content">
+                <p><strong>Add the connection string to your project:</strong></p>
+                
+                <ol style="margin-left: 1.5rem; line-height: 2;">
+                    <li>Open file: <code>C:\Users\ahmed\OneDrive\Desktop\project surveys\.env</code></li>
+                    <li>Find this line:
+                        <div class="code">MONGODB_URI=mongodb://localhost:27017/surveyhub</div>
+                    </li>
+                    <li>Replace with YOUR connection string:
+                        <div class="code">MONGODB_URI=mongodb+srv://surveyhub_admin:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/surveyhub?retryWrites=true&w=majority</div>
+                    </li>
+                    <li>Save the file</li>
+                </ol>
+
+                <div class="alert">
+                    <strong>⚠️ Make sure to replace:</strong><br>
+                    • <code>YOUR_PASSWORD</code> with your actual password<br>
+                    • <code>cluster0.xxxxx</code> with your actual cluster URL
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">7</span>
+            <h2>Restart Your Server</h2>
+            <div class="step-content">
+                <p><strong>Apply the changes:</strong></p>
+                
+                <div class="terminal">
+                    <span class="terminal-command">C:\Users\ahmed\OneDrive\Desktop\project surveys></span> taskkill /F /IM node.exe<br><br>
+                    <span class="terminal-command">C:\Users\ahmed\OneDrive\Desktop\project surveys></span> npm start
+                </div>
+
+                <p><strong>You should see:</strong></p>
+                <div class="code" style="background: #059669; color: white;">
+✅ MongoDB Connected Successfully<br>
+🚀 SurveyHub Server running on port 5000
+                </div>
+            </div>
+        </div>
+
+        <div class="step success">
+            <span class="step-number">✓</span>
+            <h2>Test Your Connection!</h2>
+            <div class="step-content">
+                <p><strong>Verify everything is working:</strong></p>
+                
+                <ol style="margin-left: 1.5rem; line-height: 2;">
+                    <li>Open browser: <code>http://localhost:5000/api/health</code></li>
+                    <li>You should see:
+                        <div class="code">{
+  "status": "OK",
+  "message": "SurveyHub API is running",
+  "timestamp": "2026-04-01T...",
+  "data": {
+    "users": 0,
+    "surveys": 0,
+    "withdrawals": 0
+  }
+}</div>
+                    </li>
+                    <li>Open dashboard: <code>http://localhost:5000/dashboard.html</code></li>
+                    <li>Press <strong>F12</strong> to open Console</li>
+                    <li>You should see: <code>✅ Connected to real backend!</code></li>
+                </ol>
+
+                <div class="info-box">
+                    <strong>🎉 CONGRATULATIONS!</strong><br>
+                    Your SurveyHub is now connected to a REAL database!
+                </div>
+            </div>
+        </div>
+
+        <div class="video-placeholder">
+            <div class="video-icon">📹</div>
+            <h3>Need a Video Tutorial?</h3>
+            <p style="margin: 1rem 0;">I can create a screen recording showing each step!</p>
+            <p>For now, follow the steps above - they're detailed with screenshots!</p>
+        </div>
+
+        <div class="alert" style="margin-top: 2rem;">
+            <strong>📞 Troubleshooting:</strong><br><br>
+            <strong>Error: "Bad password"</strong><br>
+            → Make sure password in connection string matches exactly<br><br>
+            <strong>Error: "IP not whitelisted"</strong><br>
+            → Go to Network Access, add 0.0.0.0/0, wait 2 minutes<br><br>
+            <strong>Error: "Cluster not found"</strong><br>
+            → Check cluster name in connection string matches your dashboard<br><br>
+            <strong>Server won't start?</strong><br>
+            → Check .env file syntax, no spaces around = sign
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <h3>🚀 Ready to Go Live?</h3>
+            <p style="margin: 1rem 0;">After MongoDB setup, you'll need payment gateway credentials for real withdrawals.</p>
+            <p>Check <strong>REAL-PAYMENT-SETUP.md</strong> for JazzCash & EasyPaisa setup!</p>
+        </div>
+    </div>
+</body>
+</html>
